@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年カウントダウン</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            font-family: 'Roboto', Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #countdown, #current-time, #elapsed-time {
+            font-size: 2.5em;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin: 10px 0;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        #countdown {
+            animation: pulse 1.5s infinite;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            #countdown, #current-time, #elapsed-time {
+                font-size: 1.5em;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>新年までのカウントダウン！</h1>
+        <div id="countdown">Loading...</div>
+        <div id="current-time">現在時刻: Loading...</div>
+        <div id="elapsed-time">経過時間: Loading...</div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + 1;
+            const newYear = new Date(`January 1, ${nextYear} 00:00:00`);
+            const diff = newYear - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').textContent =
+                `${days}日 ${hours}時間 ${minutes}分 ${seconds}秒`;
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ja-JP', { hour12: false });
+            document.getElementById('current-time').textContent = `現在時刻: ${timeString}`;
+        }
+
+        function updateElapsedTime() {
+            const now = new Date();
+            const startOfYear = new Date(`January 1, ${now.getFullYear()} 00:00:00`);
+            const diff = now - startOfYear;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('elapsed-time').textContent =
+                `経過時間: ${days}日 ${hours}時間 ${minutes}分 ${seconds}秒`;
+        }
+
+        updateCountdown();
+        updateCurrentTime();
+        updateElapsedTime();
+        setInterval(updateCountdown, 1000);
+        setInterval(updateCurrentTime, 1000);
+        setInterval(updateElapsedTime, 1000);
+    </script>
+</body>
+</html>
